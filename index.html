@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жмакалка по датах НМТ | hist.viktoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #F6F2E9;
+      --bg-card: #FFFDF9;
+      --bg-subtle: #EDE6D6;
+      --olive-dark: #2F3E2E;
+      --olive-main: #4A5D45;
+      --olive-light: #6B8065;
+      --olive-tint: #E5ECE2;
+      --burgundy: #7A2E36;
+      --burgundy-tint: #F7E7E9;
+      --gold-accent: #B58938;
+      --text-main: #232822;
+      --text-muted: #5C635A;
+      --border-soft: #DCD3C1;
+      --shadow-card: 0 10px 28px rgba(47, 62, 46, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-parchment);
+      background-image: radial-gradient(rgba(74, 93, 69, 0.07) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--olive-dark);
+      color: var(--bg-parchment);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--olive-dark);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      color: var(--olive-dark);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill.streak {
+      background: var(--olive-tint);
+      color: var(--olive-main);
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--olive-main);
+      color: var(--olive-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--olive-main);
+      color: #fff;
+      border-color: var(--olive-main);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--olive-main), var(--olive-dark));
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border-radius: 999px;
+    }
+
+    /* Quiz Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-card);
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .type-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--olive-tint);
+      color: var(--olive-dark);
+    }
+
+    .points-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 20px;
+    }
+
+    /* Blitz options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      font-family: 'Montserrat', sans-serif;
+      text-align: left;
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--olive-main);
+      background: #F0ECE1;
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--olive-dark);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--olive-main);
+      background: var(--olive-tint);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--olive-main);
+      color: #fff;
+      border-color: var(--olive-main);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--olive-main);
+      background: var(--olive-tint);
+      color: var(--olive-dark);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--olive-main);
+      color: #fff;
+      border-color: var(--olive-main);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--burgundy);
+      background: var(--burgundy-tint);
+      color: var(--burgundy);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    /* Matching (4x5) */
+    .matching-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .match-legend {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .legend-item strong {
+      color: var(--olive-dark);
+      margin-right: 6px;
+    }
+
+    .match-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .match-row.correct {
+      border-color: var(--olive-main);
+      background: var(--olive-tint);
+    }
+
+    .match-row.wrong {
+      border-color: var(--burgundy);
+      background: var(--burgundy-tint);
+    }
+
+    .match-left {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--olive-dark);
+    }
+
+    .match-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .letter-pill {
+      font-family: 'Montserrat', sans-serif;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-card);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .letter-pill:hover:not(:disabled) {
+      border-color: var(--olive-main);
+    }
+
+    .letter-pill.active {
+      background: var(--olive-main);
+      color: #fff;
+      border-color: var(--olive-main);
+    }
+
+    /* Sequence (1-4) */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seq-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--bg-parchment);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+    }
+
+    .seq-item.correct {
+      border-color: var(--olive-main);
+      background: var(--olive-tint);
+    }
+
+    .seq-item.wrong {
+      border-color: var(--burgundy);
+      background: var(--burgundy-tint);
+    }
+
+    .seq-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--olive-dark);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .seq-text {
+      flex: 1;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .seq-controls {
+      display: flex;
+      gap: 5px;
+    }
+
+    .move-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--olive-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .move-btn:hover:not(:disabled) {
+      background: var(--olive-tint);
+      border-color: var(--olive-main);
+    }
+
+    .move-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Feedback & Hint */
+    .hint-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #F4EFE2;
+      border-left: 4px solid var(--gold-accent);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: none;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--olive-tint);
+      border: 1px solid var(--olive-light);
+      color: var(--olive-dark);
+    }
+
+    .feedback-box.err {
+      background: var(--burgundy-tint);
+      border: 1px solid #D9A3A9;
+      color: var(--burgundy);
+    }
+
+    /* Card footer actions */
+    .card-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--olive-dark);
+      color: var(--bg-parchment);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--olive-main);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--olive-dark);
+    }
+
+    .btn-secondary:hover {
+      background: #E2D9C5;
+    }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    .btn-burgundy:hover {
+      opacity: 0.92;
+    }
+
+    /* Summary screen */
+    .summary-card {
+      text-align: center;
+      padding: 34px 24px;
+    }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--olive-tint);
+      border: 4px solid var(--olive-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-big {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .summary-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+
+    .summary-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mistakes-list {
+      margin-top: 26px;
+      text-align: left;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 20px;
+    }
+
+    .mistakes-list h3 {
+      font-size: 0.98rem;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+    }
+
+    .mistake-item {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding: 20px 16px;
+      }
+      .question-text {
+        font-size: 1.02rem;
+      }
+      .match-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">@hist.viktoria</span>
+        <span class="brand-title">Жмакалка по датах НМТ</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">Бали: <span id="scoreDisplay">0</span></div>
+        <div class="stat-pill streak">Серія: <span id="streakDisplay">0</span> 🔥</div>
+      </div>
+    </header>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-filter="all">Усі завдання (24)</button>
+      <button class="filter-btn" data-filter="ancient">Давня історія та Русь до 1054 р.</button>
+      <button class="filter-btn" data-filter="feudal">Роздробленість та Королівство Руське</button>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="qCounter">Завдання 1 з 24</span>
+        <span id="percentDisplay">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <main id="quizContainer"></main>
+
+    <div class="footer-note">
+      Тренажер підготовки до НМТ з історії України • @hist.viktoria
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'У який період відбувалося розселення племен трипільської і середньостогівської археологічних культур на території України?',
+        options: [
+          'IV — середина III тис. до н. е.',
+          'VIII — VI ст. до н. е.',
+          'III ст. до н. е. — III ст. н. е.',
+          'IV — VII ст.'
+        ],
+        correct: 0,
+        hint: 'Енеоліт (мідно-кам’яний вік): трипільці (Правобережжя) та середньостогівці (степи Лівобережжя) жили у IV — середині III тис. до н. е.',
+        explanation: 'IV — середина III тис. до н. е. — час розселення племен трипільської і середньостогівської археологічних культур.'
+      },
+      {
+        id: 2,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Яка подія відбувалася на узбережжі Північного Причорномор’я у VIII — VI ст. до н. е.?',
+        options: [
+          'Велике розселення слов’ян',
+          'Велика грецька колонізація',
+          'Перебування сарматів на території України',
+          'Велике переселення народів'
+        ],
+        correct: 1,
+        hint: 'Ольвія, Херсонес, Пантікапей, Тіра — античні поліси засновувалися саме в цей період.',
+        explanation: 'VIII — VI ст. до н. е. — період Великої грецької колонізації.'
+      },
+      {
+        id: 3,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Визначте хронологічні межі перебування сарматів на території України:',
+        options: [
+          'VIII — VI ст. до н. е.',
+          'IV — середина III тис. до н. е.',
+          'III ст. до н. е. — III ст. н. е.',
+          'Друга половина V — VII ст.'
+        ],
+        correct: 2,
+        hint: 'Сармати витіснили скіфів зі степів і панували шість століть на межі ер (три до н. е. + три н. е.).',
+        explanation: 'III ст. до н. е. — III ст. н. е. — час перебування сарматів на території України.'
+      },
+      {
+        id: 4,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Якими століттями датується Велике переселення народів?',
+        options: [
+          'IV — VII ст.',
+          'VIII — VI ст. до н. е.',
+          'III ст. до н. е. — III ст. н. е.',
+          'IX — X ст.'
+        ],
+        correct: 0,
+        hint: 'Почалося з вторгнення гунів у IV ст. і тривало до VII ст.',
+        explanation: 'IV — VII ст. — епоха Великого переселення народів.'
+      },
+      {
+        id: 5,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Коли відбувалося Велике розселення слов’ян?',
+        options: [
+          'III ст. до н. е. — III ст. н. е.',
+          'Друга половина V — VII ст.',
+          'IV — середина III тис. до н. е.',
+          'VIII — VI ст. до н. е.'
+        ],
+        correct: 1,
+        hint: 'Склавини й анти активно розселялися у другій половині V — VII ст.',
+        explanation: 'Друга половина V — VII ст. — Велике розселення слов’ян.'
+      },
+      {
+        id: 6,
+        era: 'ancient',
+        type: 'matching',
+        points: 4,
+        question: 'Установіть відповідність між періодом та історичним процесом:',
+        left: [
+          '1. IV — середина III тис. до н. е.',
+          '2. VIII — VI ст. до н. е.',
+          '3. III ст. до н. е. — III ст. н. е.',
+          '4. Друга половина V — VII ст.'
+        ],
+        right: [
+          'А. Велике розселення слов’ян',
+          'Б. Перебування сарматів на території України',
+          'В. Велика грецька колонізація',
+          'Г. Розселення племен трипільської і середньостогівської культур',
+          'Д. Запровадження християнства як державної релігії'
+        ],
+        correct: [3, 2, 1, 0],
+        hint: 'Ідіть від найдавнішого (тисячоліття до н. е.) до раннього середньовіччя (V–VII ст.).',
+        explanation: '1–Г (трипільці й середньостогівці), 2–В (грецька колонізація), 3–Б (сармати), 4–А (розселення слов’ян).'
+      },
+      {
+        id: 7,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Яка подія відбулася у 860 р.?',
+        options: [
+          'Похід Аскольда на Константинополь, укладення першого відомого договору Русі з Візантією',
+          'Об’єднання Олегом північних та південних руських земель',
+          'Похід Ігоря на Константинополь і знищення кораблів «грецьким вогнем»',
+          'Запровадження християнства як державної релігії'
+        ],
+        correct: 0,
+        hint: 'Перший вихід Русі на міжнародну арену здійснив київський князь Аскольд.',
+        explanation: '860 р. — похід Аскольда на Константинополь та укладення першого відомого договору Русі з Візантією.'
+      },
+      {
+        id: 8,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'У якому році князь Олег об’єднав північні та південні руські землі, зробивши Київ столицею?',
+        options: [
+          '860 р.',
+          '882 р.',
+          '907 р.',
+          '941 р.'
+        ],
+        correct: 1,
+        hint: 'Дві вісімки й двійка — рік перенесення столиці з Новгорода до Києва.',
+        explanation: '882 р. — Олег об’єднує північні та південні руські землі.'
+      },
+      {
+        id: 9,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Які роки пов’язані з успішними походами князя Олега на Константинополь та підписанням вигідного торгівельного договору?',
+        options: [
+          '941, 944 рр.',
+          '860, 882 рр.',
+          '907, 911 рр.',
+          '1056, 1057 рр.'
+        ],
+        correct: 2,
+        hint: 'Легендарний щит на воротах Царгорода — це початок Х століття.',
+        explanation: '907, 911 рр. — походи Олега на Константинополь та підписання торгівельного договору.'
+      },
+      {
+        id: 10,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'У які роки відбулися походи князя Ігоря на Константинополь, під час одного з яких його кораблі були спалені «грецьким вогнем»?',
+        options: [
+          '907, 911 рр.',
+          '941, 944 рр.',
+          '1019, 1036 рр.',
+          '1056, 1057 рр.'
+        ],
+        correct: 1,
+        hint: 'Перший похід Ігоря закінчився катастрофою від «грецького вогню», другий (через 3 роки) — новим договором.',
+        explanation: '941, 944 рр. — походи Ігоря на Константинополь.'
+      },
+      {
+        id: 11,
+        era: 'ancient',
+        type: 'sequence',
+        points: 3,
+        question: 'Установіть хронологічну послідовність подій IX — X ст.:',
+        items: [
+          { id: 'a', text: 'Походи Ігоря на Константинополь — кораблі знищені «грецьким вогнем»', year: 941 },
+          { id: 'b', text: 'Похід Аскольда на Константинополь, перший відомий договір Русі з Візантією', year: 860 },
+          { id: 'c', text: 'Походи Олега на Константинополь — підписання торгівельного договору', year: 907 },
+          { id: 'd', text: 'Олег об’єднує північні та південні руські землі', year: 882 }
+        ],
+        correctOrder: ['b', 'd', 'c', 'a'],
+        hint: 'Аскольд (860) → Олег об’єднує Русь (882) → Олег іде на Візантію (907, 911) → Ігор іде на Візантію (941, 944).',
+        explanation: 'Правильна послідовність: 860 р. → 882 р. → 907, 911 рр. → 941, 944 рр.'
+      },
+      {
+        id: 12,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Яка доленосна подія відбулася у 988 р. за правління Володимира Великого?',
+        options: [
+          'Остаточний розгром печенігів',
+          'Запровадження християнства як державної релігії',
+          'Обрання митрополитом київським Іларіона',
+          'Укладення «Повісті минулих літ»'
+        ],
+        correct: 1,
+        hint: 'Хрещення Русі відбулося наприкінці Х століття.',
+        explanation: '988 р. — запровадження християнства як державної релігії.'
+      },
+      {
+        id: 13,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Яка подія відбулася у 1019 р.?',
+        options: [
+          'Битва на річці Альта — початок правління Ярослава в Києві',
+          'Битва на річці Альта — поразка Ярославичів від половців',
+          'Остаточний розгром печенігів під Києвом',
+          'Любецький з’їзд князів'
+        ],
+        correct: 0,
+        hint: 'У 1019 р. Ярослав переміг Святополка на річці Альта, а через 49 років (1068 р.) там само програли його сини.',
+        explanation: '1019 р. — битва на річці Альта та початок правління Ярослава в Києві.'
+      },
+      {
+        id: 14,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'Якими роками датується князювання Ярослава Мудрого в м. Київ?',
+        options: [
+          '1019 — 1054 рр.',
+          '1036 — 1068 рр.',
+          '1051 — 1097 рр.',
+          '1238 — 1264 рр.'
+        ],
+        correct: 0,
+        hint: 'Від перемоги на річці Альта (1019) до смерті князя (1054).',
+        explanation: '1019 — 1054 рр. — князювання Ярослава Мудрого в м. Київ.'
+      },
+      {
+        id: 15,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'У якому році Ярослав Мудрий остаточно розгромив печенігів?',
+        options: [
+          '1019 р.',
+          '1036 р.',
+          '1051 р.',
+          '1068 р.'
+        ],
+        correct: 1,
+        hint: 'На честь цієї перемоги в Києві заклали Софійський собор.',
+        explanation: '1036 р. — Ярослав Мудрий розгромлює печенігів.'
+      },
+      {
+        id: 16,
+        era: 'ancient',
+        type: 'blitz',
+        points: 1,
+        question: 'У якому році митрополитом київським було обрано русича Іларіона?',
+        options: [
+          '988 р.',
+          '1036 р.',
+          '1051 р.',
+          '1056 р.'
+        ],
+        correct: 2,
+        hint: 'Це сталося за три роки до завершення правління Ярослава Мудрого (1054 р.).',
+        explanation: '1051 р. — митрополитом київським обрано Іларіона.'
+      },
+      {
+        id: 17,
+        era: 'feudal',
+        type: 'blitz',
+        points: 1,
+        question: 'Яка найдавніша датована рукописна книга Русі-України була створена у 1056–1057 рр.?',
+        options: [
+          '«Повість минулих літ»',
+          '«Слово о полку Ігоревім»',
+          'Остромирове Євангеліє',
+          '«Слово про закон і благодать»'
+        ],
+        correct: 2,
+        hint: 'Переписане дияконом Григорієм для новгородського посадника Остромира.',
+        explanation: '1056–1057 рр. — створено Остромирове Євангеліє.'
+      },
+      {
+        id: 18,
+        era: 'feudal',
+        type: 'blitz',
+        points: 1,
+        question: 'Що відбулося у 1068 р. на річці Альта?',
+        options: [
+          'Початок правління Ярослава Мудрого в Києві',
+          'Ярославичі зазнали поразки від половців',
+          'Любецький з’їзд князів',
+          'Битва русько-половецького війська з монголами'
+        ],
+        correct: 1,
+        hint: 'Тріумвірат синів Ярослава Мудрого (Ізяслав, Святослав, Всеволод) зазнав нищівної поразки від нового степового ворога.',
+        explanation: '1068 р. — битва на річці Альта, Ярославичі зазнали поразки від половців.'
+      },
+      {
+        id: 19,
+        era: 'feudal',
+        type: 'matching',
+        points: 4,
+        question: 'Установіть відповідність між роком XI–XII ст. та історичною подією:',
+        left: [
+          '1. 1068 р.',
+          '2. 1097 р.',
+          '3. 1113 р.',
+          '4. 1187 р.'
+        ],
+        right: [
+          'А. Перша згадка назви «Україна» в писемних джерелах, створення «Слова о полку Ігоревім»',
+          'Б. Любецький з’їзд (сейм) князів',
+          'В. Битва на річці Альта — поразка Ярославичів від половців',
+          'Г. Укладення «Повісті минулих літ»; початок правління Володимира Мономаха в Києві',
+          'Д. Створення Остромирового Євангелія'
+        ],
+        correct: [2, 1, 3, 0],
+        hint: '1097 — Любеч («Кожен хай держить отчину свою»), 1113 — Мономах і Нестор Літописець, 1187 — «Україна» і «Слово...».',
+        explanation: '1–В (1068 р.), 2–Б (1097 р.), 3–Г (1113 р.), 4–А (1187 р.).'
+      },
+      {
+        id: 20,
+        era: 'feudal',
+        type: 'blitz',
+        points: 1,
+        question: 'Які дві події відбулися у 1113 р.?',
+        options: [
+          'Перша згадка назви «Україна» та створення «Слова о полку Ігоревім»',
+          'Укладення «Повісті минулих літ» та початок правління Володимира Мономаха в Києві',
+          'Любецький з’їзд князів та створення Остромирового Євангелія',
+          'Захоплення Романом Галича та утворення Галицько-Волинської держави'
+        ],
+        correct: 1,
+        hint: 'Після київського повстання на престол запросили Мономаха, і того ж року Нестор завершив основну редакцію літопису.',
+        explanation: '1113 р. — укладення «Повісті минулих літ»; початок правління Володимира Мономаха в м. Київ.'
+      },
+      {
+        id: 21,
+        era: 'feudal',
+        type: 'blitz',
+        points: 1,
+        question: 'У якому році Роман Мстиславич захопив Галич та утворив Галицько-Волинську державу?',
+        options: [
+          '1187 р.',
+          '1199 р.',
+          '1223 р.',
+          '1238 р.'
+        ],
+        correct: 1,
+        hint: 'Останній рік XII століття.',
+        explanation: '1199 р. — Роман захоплює Галич та утворює Галицько-Волинську державу.'
+      },
+      {
+        id: 22,
+        era: 'feudal',
+        type: 'matching',
+        points: 4,
+        question: 'Установіть відповідність між датою XIII ст. та подією доби Королівства Руського й монгольської навали:',
+        left: [
+          '1. 1223 р.',
+          '2. 1238 — 1264 рр.',
+          '3. 1240 р.',
+          '4. 1245 р.'
+        ],
+        right: [
+          'А. Монголи захоплюють Київ',
+          'Б. Битва біля річки Калка',
+          'В. Битва біля м. Ярослав; поїздка Данила Романовича в Золоту Орду',
+          'Г. Правління Данила Романовича',
+          'Д. Коронування Данила Романовича в Дорогичині'
+        ],
+        correct: [1, 3, 0, 2],
+        hint: 'Калка — перша зустріч із монголами (1223), взяття Києва Батиєм — 1240, Ярослав і поїздка в Орду — 1245.',
+        explanation: '1–Б (1223 р.), 2–Г (1238–1264 рр.), 3–А (1240 р.), 4–В (1245 р.).'
+      },
+      {
+        id: 23,
+        era: 'feudal',
+        type: 'blitz',
+        points: 1,
+        question: 'Яка подія відбулася у 1253 р. в місті Дорогичин?',
+        options: [
+          'Битва біля м. Ярослав',
+          'Поїздка Данила Романовича в Золоту Орду',
+          'Коронування Данила Романовича',
+          'Утворення Галицько-Волинської держави'
+        ],
+        correct: 2,
+        hint: 'Данило прийняв королівську корону від папи Інокентія IV.',
+        explanation: '1253 р. — коронування Данила Романовича в Дорогичині.'
+      },
+      {
+        id: 24,
+        era: 'feudal',
+        type: 'sequence',
+        points: 3,
+        question: 'Установіть хронологічну послідовність подій XII — XIII ст.:',
+        items: [
+          { id: 'a', text: 'Коронування Данила Романовича в Дорогичині', year: 1253 },
+          { id: 'b', text: 'Перша згадка назви «Україна» в писемних джерелах, створення «Слова о полку Ігоревім»', year: 1187 },
+          { id: 'c', text: 'Монголи захоплюють Київ', year: 1240 },
+          { id: 'd', text: 'Роман захоплює Галич та утворює Галицько-Волинську державу', year: 1199 }
+        ],
+        correctOrder: ['b', 'd', 'c', 'a'],
+        hint: '1187 («Україна») → 1199 (утворення ГВД) → 1240 (захоплення Києва) → 1253 (коронація Данила).',
+        explanation: 'Правильна послідовність: 1187 р. → 1199 р. → 1240 р. → 1253 р.'
+      }
+    ];
+
+    const LETTERS = ['А', 'Б', 'В', 'Г', 'Д'];
+
+    let activeQuestions = [...ALL_QUESTIONS];
+    let currentIndex = 0;
+    let totalScore = 0;
+    let streak = 0;
+    let answered = false;
+    let mistakes = [];
+
+    // Temporary state per question type
+    let selectedBlitz = null;
+    let matchingAnswers = [null, null, null, null];
+    let currentSeqItems = [];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const streakDisplay = document.getElementById('streakDisplay');
+    const qCounter = document.getElementById('qCounter');
+    const percentDisplay = document.getElementById('percentDisplay');
+    const progressFill = document.getElementById('progressFill');
+    const progressWrap = document.getElementById('progressWrap');
+    const filterBar = document.getElementById('filterBar');
+
+    function startQuiz(questionList) {
+      activeQuestions = questionList;
+      currentIndex = 0;
+      totalScore = 0;
+      streak = 0;
+      mistakes = [];
+      progressWrap.style.display = 'block';
+      updateHeaderStats();
+      renderQuestion();
+    }
+
+    function updateHeaderStats() {
+      scoreDisplay.textContent = totalScore;
+      streakDisplay.textContent = streak;
+      const total = activeQuestions.length;
+      const pct = Math.round((currentIndex / total) * 100);
+      qCounter.textContent = `Завдання ${Math.min(currentIndex + 1, total)} з ${total}`;
+      percentDisplay.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      if (currentIndex >= activeQuestions.length) {
+        renderSummary();
+        return;
+      }
+
+      answered = false;
+      selectedBlitz = null;
+      matchingAnswers = [null, null, null, null];
+      const q = activeQuestions[currentIndex];
+      updateHeaderStats();
+
+      let typeLabel = '';
+      if (q.type === 'blitz') typeLabel = 'Бліц-вибір (1 з 4)';
+      if (q.type === 'matching') typeLabel = 'Логічні пари НМТ (4 до 5)';
+      if (q.type === 'sequence') typeLabel = 'Хронологія НМТ (1–4)';
+
+      let bodyHtml = '';
+
+      if (q.type === 'blitz') {
+        bodyHtml = `<div class="options-grid">
+          ${q.options.map((opt, idx) => `
+            <button class="opt-btn" data-idx="${idx}" onclick="handleBlitzClick(${idx})">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>`;
+      } else if (q.type === 'matching') {
+        bodyHtml = `
+          <div class="matching-box">
+            <div class="match-legend">
+              ${q.right.map(r => `<div class="legend-item">${r}</div>`).join('')}
+            </div>
+            <div class="match-rows">
+              ${q.left.map((l, rowIdx) => `
+                <div class="match-row" id="matchRow_${rowIdx}">
+                  <div class="match-left">${l}</div>
+                  <div class="match-pills">
+                    ${LETTERS.map((letChar, colIdx) => `
+                      <button class="letter-pill" data-row="${rowIdx}" data-col="${colIdx}" onclick="selectMatch(${rowIdx}, ${colIdx})">${letChar}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'sequence') {
+        currentSeqItems = [...q.items];
+        bodyHtml = `<div class="seq-list" id="seqList">${renderSeqItemsHtml()}</div>`;
+      }
+
+      const checkButtonHtml = q.type === 'blitz'
+        ? ''
+        : `<button class="btn btn-primary" id="checkBtn" onclick="checkComplexAnswer()" ${q.type === 'matching' ? 'disabled' : ''}>Перевірити відповідь</button>`;
+
+      quizContainer.innerHTML = `
+        <div class="card">
+          <div class="card-top">
+            <span class="type-tag">${typeLabel}</span>
+            <span class="points-tag">Максимум: ${q.points} ${q.points === 1 ? 'бал' : 'бали'}</span>
+          </div>
+          <div class="question-text">${q.question}</div>
+          ${bodyHtml}
+          <div class="hint-box" id="hintBox">💡 <strong>Підказка:</strong> ${q.hint}</div>
+          <div class="feedback-box" id="feedbackBox"></div>
+          <div class="card-actions">
+            <button class="btn btn-secondary" onclick="toggleHint()">Підказка 💡</button>
+            <div style="display:flex; gap:10px;">
+              ${checkButtonHtml}
+              <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="nextQuestion()">
+                ${currentIndex === activeQuestions.length - 1 ? 'Завершити тест' : 'Наступне питання →'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSeqItemsHtml() {
+      return currentSeqItems.map((item, idx) => `
+        <div class="seq-item" id="seqItem_${idx}">
+          <span class="seq-num">${idx + 1}</span>
+          <span class="seq-text">${item.text}</span>
+          <div class="seq-controls">
+            <button class="move-btn" onclick="moveSeq(${idx}, -1)" ${idx === 0 || answered ? 'disabled' : ''} title="Вгору">↑</button>
+            <button class="move-btn" onclick="moveSeq(${idx}, 1)" ${idx === currentSeqItems.length - 1 || answered ? 'disabled' : ''} title="Вниз">↓</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleHint = function() {
+      const box = document.getElementById('hintBox');
+      box.classList.toggle('visible');
+    };
+
+    window.handleBlitzClick = function(idx) {
+      if (answered) return;
+      answered = true;
+      selectedBlitz = idx;
+      const q = activeQuestions[currentIndex];
+      const buttons = document.querySelectorAll('.opt-btn');
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) btn.classList.add('correct');
+        if (i === idx && idx !== q.correct) btn.classList.add('wrong');
+      });
+
+      const isCorrect = idx === q.correct;
+      if (isCorrect) {
+        totalScore += 1;
+        streak += 1;
+        showFeedback(true, `Чудово! +1 бал. ${q.explanation}`);
+      } else {
+        streak = 0;
+        mistakes.push(q);
+        showFeedback(false, `Помилка. ${q.explanation}`);
+      }
+
+      updateHeaderStats();
+      document.getElementById('nextBtn').style.display = 'inline-block';
+    };
+
+    window.selectMatch = function(rowIdx, colIdx) {
+      if (answered) return;
+      matchingAnswers[rowIdx] = colIdx;
+
+      document.querySelectorAll(`.letter-pill[data-row="${rowIdx}"]`).forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.col) === colIdx);
+      });
+
+      const allFilled = matchingAnswers.every(val => val !== null);
+      document.getElementById('checkBtn').disabled = !allFilled;
+    };
+
+    window.moveSeq = function(idx, dir) {
+      if (answered) return;
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= currentSeqItems.length) return;
+      const temp = currentSeqItems[idx];
+      currentSeqItems[idx] = currentSeqItems[targetIdx];
+      currentSeqItems[targetIdx] = temp;
+      document.getElementById('seqList').innerHTML = renderSeqItemsHtml();
+    };
+
+    window.checkComplexAnswer = function() {
+      if (answered) return;
+      answered = true;
+      const q = activeQuestions[currentIndex];
+      document.getElementById('checkBtn').style.display = 'none';
+
+      if (q.type === 'matching') {
+        let earned = 0;
+        document.querySelectorAll('.letter-pill').forEach(b => b.disabled = true);
+
+        q.correct.forEach((corrCol, rowIdx) => {
+          const rowEl = document.getElementById(`matchRow_${rowIdx}`);
+          if (matchingAnswers[rowIdx] === corrCol) {
+            earned += 1;
+            rowEl.classList.add('correct');
+          } else {
+            rowEl.classList.add('wrong');
+          }
+        });
+
+        totalScore += earned;
+        if (earned === 4) {
+          streak += 1;
+          showFeedback(true, `Ідеально! 4 з 4 балів. ${q.explanation}`);
+        } else {
+          streak = 0;
+          mistakes.push(q);
+          showFeedback(false, `Набрано ${earned} з 4 балів. ${q.explanation}`);
+        }
+      } else if (q.type === 'sequence') {
+        document.querySelectorAll('.move-btn').forEach(b => b.disabled = true);
+        const userOrder = currentSeqItems.map(item => item.id);
+        let matches = 0;
+        userOrder.forEach((id, idx) => {
+          const el = document.getElementById(`seqItem_${idx}`);
+          if (id === q.correctOrder[idx]) {
+            matches += 1;
+            el.classList.add('correct');
+          } else {
+            el.classList.add('wrong');
+          }
+        });
+
+        // Шкала оцінювання НМТ для послідовності: всі 4 правильно = 3 бали, крайні (1-й і 4-й) = 2 бали, або 1-й чи 4-й = 1 бал
+        let earned = 0;
+        if (matches === 4) {
+          earned = 3;
+        } else if (userOrder[0] === q.correctOrder[0] && userOrder[3] === q.correctOrder[3]) {
+          earned = 2;
+        } else if (userOrder[0] === q.correctOrder[0] || userOrder[3] === q.correctOrder[3]) {
+          earned = 1;
+        }
+
+        totalScore += earned;
+        if (earned === 3) {
+          streak += 1;
+          showFeedback(true, `Бездоганна хронологія! +3 бали НМТ. ${q.explanation}`);
+        } else {
+          streak = 0;
+          mistakes.push(q);
+          showFeedback(false, `Набрано ${earned} з 3 балів за шкалою НМТ. ${q.explanation}`);
+        }
+      }
+
+      updateHeaderStats();
+      document.getElementById('nextBtn').style.display = 'inline-block';
+    };
+
+    function showFeedback(isOk, text) {
+      const fb = document.getElementById('feedbackBox');
+      fb.className = `feedback-box visible ${isOk ? 'ok' : 'err'}`;
+      fb.textContent = text;
+    }
+
+    window.nextQuestion = function() {
+      currentIndex += 1;
+      renderQuestion();
+    };
+
+    function renderSummary() {
+      progressFill.style.width = '100%';
+      percentDisplay.textContent = '100%';
+      qCounter.textContent = 'Завершено!';
+
+      const maxPossible = activeQuestions.reduce((acc, q) => acc + q.points, 0);
+      const ratio = Math.round((totalScore / maxPossible) * 100);
+
+      let verdict = 'Гарний старт! Варто ще раз прожмакати складні дати.';
+      if (ratio >= 90) verdict = 'Блискучий результат! Хронологія на рівні 190+ балів НМТ.';
+      else if (ratio >= 70) verdict = 'Впевнений рівень! Залишилося відшліфувати кілька дат.';
+
+      const retryMistakesBtn = mistakes.length > 0
+        ? `<button class="btn btn-burgundy" onclick="retryMistakes()">Дожмакати помилки (${mistakes.length})</button>`
+        : '';
+
+      const mistakesHtml = mistakes.length > 0
+        ? `<div class="mistakes-list">
+            <h3>Дати та події, які варто повторити:</h3>
+            ${mistakes.map(m => `
+              <div class="mistake-item">
+                <strong>${m.question}</strong><br/>
+                <span style="color: var(--olive-dark);">${m.explanation}</span>
+              </div>
+            `).join('')}
+          </div>`
+        : '';
+
+      quizContainer.innerHTML = `
+        <div class="card summary-card">
+          <div class="score-circle">
+            <span class="score-big">${totalScore}/${maxPossible}</span>
+            <span class="score-sub">${ratio}% балів</span>
+          </div>
+          <h2 class="summary-title">${verdict}</h2>
+          <p class="summary-desc">Ти пройшла всі ${activeQuestions.length} завдань обраного блоку.</p>
+          <div class="summary-actions">
+            ${retryMistakesBtn}
+            <button class="btn btn-primary" onclick="restartCurrent()">Пройти ще раз</button>
+          </div>
+          ${mistakesHtml}
+        </div>
+      `;
+    }
+
+    window.retryMistakes = function() {
+      const toRetry = [...mistakes];
+      startQuiz(toRetry);
+    };
+
+    window.restartCurrent = function() {
+      const activeFilterBtn = document.querySelector('.filter-btn.active');
+      const filter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+      applyFilter(filter);
+    };
+
+    function applyFilter(filter) {
+      if (filter === 'all') {
+        startQuiz([...ALL_QUESTIONS]);
+      } else {
+        startQuiz(ALL_QUESTIONS.filter(q => q.era === filter));
+      }
+    }
+
+    filterBar.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      applyFilter(e.target.dataset.filter);
+    });
+
+    // Initial launch
+    startQuiz([...ALL_QUESTIONS]);
+  </script>
+</body>
+</html>
